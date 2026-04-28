@@ -1,0 +1,34 @@
+- id: amazon_packages_login_required
+  alias: Amazon Packages Login Required
+  mode: single
+  trigger:
+    - platform: state
+      entity_id: sensor.amazon_packages
+  condition:
+    - condition: template
+      value_template: "{{ state_attr('sensor.amazon_packages', 'needs_login') == true }}"
+  action:
+    - action: persistent_notification.create
+      data:
+        notification_id: amazon_packages_login_required
+        title: Amazon Login Required
+        message: >-
+          Amazon package tracking needs a browser login. RDP into the Docker host,
+          open http://localhost:6080/vnc.html?autoconnect=true&resize=scale,
+          and log into Amazon.
+
+- id: amazon_packages_login_resolved
+  alias: Amazon Packages Login Resolved
+  mode: single
+  trigger:
+    - platform: state
+      entity_id: sensor.amazon_packages
+  condition:
+    - condition: template
+      value_template: >-
+        {{ state_attr('sensor.amazon_packages', 'ok') == true
+           and state_attr('sensor.amazon_packages', 'needs_login') == false }}
+  action:
+    - action: persistent_notification.dismiss
+      data:
+        notification_id: amazon_packages_login_required

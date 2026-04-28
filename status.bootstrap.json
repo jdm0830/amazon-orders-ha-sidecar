@@ -1,0 +1,23 @@
+{
+  "error": {
+    "message": "Open the noVNC browser and log into Amazon. The sidecar will reuse that browser profile.",
+    "type": "NeedsBrowserLogin"
+  },
+  "ok": false,
+  "needs_login": true,
+  "browser_url": "http://localhost:6080/vnc.html?autoconnect=true&resize=scale",
+  "shipments": [],
+  "summary": {
+    "active": 0,
+    "cancelled": 0,
+    "delayed": 0,
+    "delivered": 0,
+    "orders": 0,
+    "purchased": 0,
+    "returned": 0,
+    "shipments": 0,
+    "unknown": 0
+  },
+  "time_filter": "last30",
+  "updated_at": null
+}

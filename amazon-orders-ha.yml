@@ -1,0 +1,14 @@
+services:
+  amazon-orders-ha:
+    container_name: amazon-orders-ha
+    image: amazon-orders-ha-sidecar:latest
+    build:
+      context: $DOCKERDIR/appdata/homeassistant/amazon-orders-ha/app
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - $DOCKERDIR/appdata/homeassistant/amazon-orders-ha/.env
+    environment:
+      TZ: $TZ
+    volumes:
+      - $DOCKERDIR/appdata/homeassistant/amazon-orders-ha/data:/data

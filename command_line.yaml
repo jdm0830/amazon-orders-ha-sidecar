@@ -1,0 +1,16 @@
+- sensor:
+    name: Amazon Packages
+    unique_id: amazon_packages
+    icon: mdi:package-variant-closed
+    command: 'cat /config/amazon-orders-ha/data/status.json'
+    scan_interval: 300
+    value_template: "{{ value_json.summary.active | default(0) }}"
+    json_attributes:
+      - ok
+      - needs_login
+      - browser_url
+      - updated_at
+      - time_filter
+      - summary
+      - shipments
+      - error
